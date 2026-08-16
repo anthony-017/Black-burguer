@@ -24,6 +24,7 @@
         }
 
         /* HEADER */
+
         header {
             position: fixed;
             top: 0;
@@ -36,13 +37,13 @@
 
             padding: 18px 8%;
 
-            background: rgba(10, 10, 10, 0.95);
+            background: rgba(10,10,10,.96);
             border-bottom: 1px solid #292929;
         }
 
         .logo {
             font-size: 24px;
-            font-weight: 800;
+            font-weight: 900;
         }
 
         .logo span {
@@ -51,7 +52,7 @@
 
         nav {
             display: flex;
-            gap: 25px;
+            gap: 22px;
         }
 
         nav a {
@@ -68,20 +69,21 @@
 
 
         /* HERO */
+
         .hero {
             min-height: 100vh;
 
             display: flex;
             align-items: center;
 
-            padding: 120px 8% 70px;
+            padding: 130px 8% 80px;
 
             background:
                 linear-gradient(
                     90deg,
-                    rgba(0,0,0,.90),
+                    rgba(0,0,0,.92),
                     rgba(0,0,0,.55),
-                    rgba(0,0,0,.30)
+                    rgba(0,0,0,.25)
                 ),
                 url("https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1800&q=85");
 
@@ -90,14 +92,14 @@
         }
 
         .hero-content {
-            max-width: 650px;
+            max-width: 680px;
         }
 
         .badge {
             display: inline-block;
 
-            background: rgba(245,166,35,.15);
             color: #f5a623;
+            background: rgba(245,166,35,.12);
 
             border: 1px solid rgba(245,166,35,.35);
 
@@ -111,7 +113,7 @@
         }
 
         .hero h1 {
-            font-size: clamp(45px, 7vw, 78px);
+            font-size: clamp(45px,7vw,78px);
             line-height: .95;
             margin-bottom: 25px;
         }
@@ -124,8 +126,8 @@
             color: #ddd;
             font-size: 18px;
             line-height: 1.7;
-            margin-bottom: 32px;
-            max-width: 560px;
+            margin-bottom: 30px;
+            max-width: 570px;
         }
 
         .buttons {
@@ -136,13 +138,10 @@
 
         .button {
             display: inline-block;
-
             padding: 15px 24px;
-
             border-radius: 8px;
 
             text-decoration: none;
-
             font-weight: bold;
 
             transition: .2s;
@@ -168,17 +167,18 @@
         }
 
 
-        /* SECTIONS */
+        /* SEÇÕES */
+
         section {
             padding: 90px 8%;
         }
 
         .section-title {
             text-align: center;
-            margin-bottom: 50px;
+            margin-bottom: 45px;
         }
 
-        .section-title .mini {
+        .mini-title {
             color: #f5a623;
             font-size: 13px;
             font-weight: bold;
@@ -197,67 +197,122 @@
         }
 
 
-        /* BURGERS */
+        /* STATUS */
+
+        .status {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .status span {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 30px;
+
+            background: rgba(30,200,100,.12);
+            color: #4ade80;
+
+            border: 1px solid rgba(30,200,100,.3);
+
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+
+        /* CATEGORIAS */
+
+        .categories {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 35px;
+        }
+
+        .category {
+            padding: 10px 18px;
+
+            border: 1px solid #333;
+            border-radius: 30px;
+
+            color: #bbb;
+
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .category:hover,
+        .category.active {
+            background: #f5a623;
+            color: #111;
+            border-color: #f5a623;
+        }
+
+
+        /* CARDÁPIO */
+
         #cardapio {
             background: #151515;
         }
 
-        .burgers {
+        .products {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(3,1fr);
             gap: 25px;
         }
 
-        .burger-card {
+        .product {
             background: #1e1e1e;
+
             border: 1px solid #292929;
             border-radius: 16px;
+
             overflow: hidden;
 
             transition: .25s;
         }
 
-        .burger-card:hover {
-            transform: translateY(-7px);
+        .product:hover {
+            transform: translateY(-6px);
             border-color: #f5a623;
         }
 
-        .burger-card img {
+        .product img {
             width: 100%;
-            height: 230px;
+            height: 220px;
             object-fit: cover;
         }
 
-        .burger-content {
+        .product-info {
             padding: 22px;
         }
 
-        .burger-content h3 {
-            font-size: 22px;
-            margin-bottom: 9px;
+        .product-info h3 {
+            font-size: 21px;
+            margin-bottom: 8px;
         }
 
-        .burger-content p {
+        .product-info p {
             color: #999;
             line-height: 1.6;
             font-size: 14px;
-            min-height: 67px;
+            min-height: 65px;
         }
 
-        .burger-bottom {
+        .product-bottom {
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            justify-content: space-between;
             margin-top: 18px;
         }
 
         .price {
             color: #f5a623;
-            font-size: 21px;
+            font-size: 20px;
             font-weight: bold;
         }
 
-        .order-small {
+        .order-button {
             background: #f5a623;
             color: #111;
 
@@ -272,42 +327,45 @@
         }
 
 
-        /* COMBO */
-        .combo {
-            background:
-                linear-gradient(rgba(0,0,0,.72), rgba(0,0,0,.72)),
-                url("https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1800&q=85");
+        /* SOBRE */
 
-            background-size: cover;
-            background-position: center;
-
-            text-align: center;
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
         }
 
-        .combo h2 {
-            font-size: 42px;
+        .about img {
+            width: 100%;
+            border-radius: 18px;
+        }
+
+        .about-text h2 {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: #aaa;
+            line-height: 1.8;
             margin-bottom: 15px;
         }
 
-        .combo p {
-            color: #ddd;
-            font-size: 17px;
-            margin-bottom: 25px;
-        }
 
+        /* INFORMAÇÕES */
 
-        /* INFO */
         .info-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 25px;
+            grid-template-columns: repeat(4,1fr);
+            gap: 20px;
         }
 
         .info-card {
             background: #1b1b1b;
             border: 1px solid #292929;
 
-            padding: 30px;
+            padding: 28px;
 
             border-radius: 15px;
 
@@ -315,12 +373,12 @@
         }
 
         .icon {
-            font-size: 35px;
+            font-size: 34px;
             margin-bottom: 15px;
         }
 
         .info-card h3 {
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
         .info-card p {
@@ -329,8 +387,134 @@
             font-size: 14px;
         }
 
+        .info-card a {
+            color: #f5a623;
+            text-decoration: none;
+        }
+
+
+        /* LOCALIZAÇÃO */
+
+        .location {
+            background: #151515;
+            text-align: center;
+        }
+
+        .map-box {
+            max-width: 900px;
+            margin: auto;
+
+            background: #1e1e1e;
+            padding: 30px;
+
+            border-radius: 18px;
+            border: 1px solid #292929;
+        }
+
+        .map-box h3 {
+            margin-bottom: 10px;
+        }
+
+        .map-box p {
+            color: #999;
+            margin-bottom: 22px;
+        }
+
+
+        /* SUPORTE */
+
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 25px;
+        }
+
+        .support-card {
+            background: #1b1b1b;
+            padding: 30px;
+
+            border-radius: 15px;
+            border: 1px solid #292929;
+
+            text-align: center;
+        }
+
+        .support-card h3 {
+            margin: 12px 0;
+        }
+
+        .support-card p {
+            color: #999;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+
+        /* FAQ */
+
+        .faq {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        details {
+            background: #1b1b1b;
+            border: 1px solid #292929;
+
+            border-radius: 10px;
+
+            padding: 18px 20px;
+
+            margin-bottom: 12px;
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        details p {
+            color: #999;
+            line-height: 1.6;
+            margin-top: 15px;
+        }
+
+
+        /* AVALIAÇÕES */
+
+        .reviews {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 20px;
+        }
+
+        .review {
+            background: #1b1b1b;
+            border: 1px solid #292929;
+
+            padding: 25px;
+
+            border-radius: 15px;
+        }
+
+        .stars {
+            color: #f5a623;
+            margin-bottom: 15px;
+        }
+
+        .review p {
+            color: #aaa;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .review strong {
+            font-size: 14px;
+        }
+
 
         /* CTA */
+
         .cta {
             text-align: center;
             background: #f5a623;
@@ -348,53 +532,117 @@
 
         .cta .button {
             background: #111;
-            color: #fff;
+            color: white;
+        }
+
+
+        /* WHATSAPP FLUTUANTE */
+
+        .whatsapp {
+            position: fixed;
+
+            right: 20px;
+            bottom: 20px;
+
+            width: 60px;
+            height: 60px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: #25D366;
+            color: white;
+
+            border-radius: 50%;
+
+            font-size: 28px;
+
+            text-decoration: none;
+
+            z-index: 2000;
+
+            box-shadow: 0 5px 20px rgba(0,0,0,.4);
+
+            transition: .2s;
+        }
+
+        .whatsapp:hover {
+            transform: scale(1.08);
         }
 
 
         /* FOOTER */
+
         footer {
-            padding: 30px 8%;
             background: #090909;
             color: #777;
+
             text-align: center;
+
+            padding: 30px 8%;
+
             font-size: 13px;
         }
 
+        .social {
+            margin-top: 10px;
+        }
 
-        /* MOBILE */
-        @media (max-width: 850px) {
+        .social a {
+            color: #f5a623;
+            text-decoration: none;
+            margin: 0 5px;
+        }
+
+
+        /* RESPONSIVO */
+
+        @media(max-width:900px) {
+
+            .products {
+                grid-template-columns: repeat(2,1fr);
+            }
+
+            .info-grid {
+                grid-template-columns: repeat(2,1fr);
+            }
+
+            .support-grid,
+            .reviews {
+                grid-template-columns: 1fr;
+            }
+
+            .about {
+                grid-template-columns: 1fr;
+            }
+        }
+
+
+        @media(max-width:600px) {
 
             header {
+                position: absolute;
                 padding: 16px 6%;
             }
 
             nav {
-                gap: 12px;
-            }
-
-            nav a {
-                font-size: 12px;
+                display: none;
             }
 
             .hero {
                 padding: 130px 7% 70px;
-                background-position: 65% center;
             }
 
             .hero h1 {
-                font-size: 50px;
-            }
-
-            .hero p {
-                font-size: 16px;
+                font-size: 47px;
             }
 
             section {
                 padding: 70px 7%;
             }
 
-            .burgers {
+            .products {
                 grid-template-columns: 1fr;
             }
 
@@ -406,134 +654,944 @@
                 font-size: 32px;
             }
 
-            .combo h2,
             .cta h2 {
                 font-size: 32px;
             }
-        }
 
-
-        @media (max-width: 500px) {
-
-            header {
-                position: absolute;
-            }
-
-            .logo {
-                font-size: 20px;
-            }
-
-            nav {
-                display: none;
-            }
-
-            .hero h1 {
-                font-size: 45px;
-            }
-
-            .buttons {
-                flex-direction: column;
-            }
-
-            .button {
-                text-align: center;
+            .about-text h2 {
+                font-size: 32px;
             }
         }
 
     </style>
 </head>
 
-
 <body>
 
 
-    <!-- HEADER -->
+<header>
 
-    <header>
+    <div class="logo">
+        BLACK<span>BURGER</span> 🍔
+    </div>
 
-        <div class="logo">
-            BLACK<span>BURGER</span> 🍔
+    <nav>
+        <a href="#inicio">Início</a>
+        <a href="#cardapio">Cardápio</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#informacoes">Contato</a>
+    </nav>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero" id="inicio">
+
+    <div class="hero-content">
+
+        <div class="badge">
+            🍔 ARTESANAL • FRESCO • DELICIOSO
         </div>
 
-        <nav>
-            <a href="#inicio">Início</a>
-            <a href="#cardapio">Cardápio</a>
-            <a href="#informacoes">Informações</a>
-        </nav>
+        <h1>
+            O hambúrguer que você <span>merece.</span>
+        </h1>
 
-    </header>
+        <p>
+            Hambúrguer artesanal, ingredientes selecionados
+            e muito sabor em cada mordida.
+        </p>
+
+        <div class="buttons">
+
+            <a
+                href="https://wa.me/5541999999999?text=Olá!%20Gostaria%20de%20fazer%20um%20pedido."
+                target="_blank"
+                class="button button-primary">
+
+                🍔 Fazer pedido
+
+            </a>
+
+            <a
+                href="#cardapio"
+                class="button button-secondary">
+
+                Ver cardápio
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
 
 
-    <!-- HERO -->
+<!-- CARDÁPIO -->
 
-    <section class="hero" id="inicio">
+<section id="cardapio">
 
-        <div class="hero-content">
+    <div class="section-title">
 
-            <div class="badge">
-                🍔 ARTESANAL • FRESCO • DELICIOSO
+        <div class="mini-title">
+            Nosso cardápio
+        </div>
+
+        <h2>Escolha seu favorito</h2>
+
+        <p>
+            Tudo preparado na hora para você.
+        </p>
+
+    </div>
+
+
+    <div class="status">
+
+        <span id="statusTexto">
+            🟢 Verificando horário...
+        </span>
+
+    </div>
+
+
+    <div class="categories">
+
+        <div class="category active">
+            🍔 Hambúrgueres
+        </div>
+
+        <div class="category">
+            🍟 Porções
+        </div>
+
+        <div class="category">
+            🥤 Bebidas
+        </div>
+
+        <div class="category">
+            🍰 Sobremesas
+        </div>
+
+    </div>
+
+
+    <div class="products">
+
+
+        <!-- PRODUTO 1 -->
+
+        <div class="product">
+
+            <img
+                src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=85"
+                alt="Black Classic">
+
+            <div class="product-info">
+
+                <h3>Black Classic</h3>
+
+                <p>
+                    Pão brioche, hambúrguer artesanal,
+                    cheddar, alface, tomate e molho especial.
+                </p>
+
+                <div class="product-bottom">
+
+                    <span class="price">
+                        R$ 29,90
+                    </span>
+
+                    <a
+                        class="order-button"
+                        target="_blank"
+                        href="https://wa.me/5541999999999?text=Olá!%20Quero%20pedir%20o%20Black%20Classic.">
+
+                        Pedir
+
+                    </a>
+
+                </div>
+
             </div>
 
-            <h1>
-                O hambúrguer que você <span>merece.</span>
-            </h1>
+        </div>
+
+
+        <!-- PRODUTO 2 -->
+
+        <div class="product">
+
+            <img
+                src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=900&q=85"
+                alt="Double Cheese">
+
+            <div class="product-info">
+
+                <h3>Double Cheese</h3>
+
+                <p>
+                    Dois hambúrgueres artesanais,
+                    cheddar cremoso e cebola caramelizada.
+                </p>
+
+                <div class="product-bottom">
+
+                    <span class="price">
+                        R$ 36,90
+                    </span>
+
+                    <a
+                        class="order-button"
+                        target="_blank"
+                        href="https://wa.me/5541999999999?text=Olá!%20Quero%20pedir%20o%20Double%20Cheese.">
+
+                        Pedir
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUTO 3 -->
+
+        <div class="product">
+
+            <img
+                src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=900&q=85"
+                alt="Bacon Supreme">
+
+            <div class="product-info">
+
+                <h3>Bacon Supreme</h3>
+
+                <p>
+                    Hambúrguer artesanal, cheddar,
+                    bacon crocante e molho barbecue.
+                </p>
+
+                <div class="product-bottom">
+
+                    <span class="price">
+                        R$ 34,90
+                    </span>
+
+                    <a
+                        class="order-button"
+                        target="_blank"
+                        href="https://wa.me/5541999999999?text=Olá!%20Quero%20pedir%20o%20Bacon%20Supreme.">
+
+                        Pedir
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUTO 4 -->
+
+        <div class="product">
+
+            <img
+                src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=900&q=85"
+                alt="Cheese Melt">
+
+            <div class="product-info">
+
+                <h3>Cheese Melt</h3>
+
+                <p>
+                    Hambúrguer artesanal, muito queijo,
+                    cebola roxa e molho especial.
+                </p>
+
+                <div class="product-bottom">
+
+                    <span class="price">
+                        R$ 31,90
+                    </span>
+
+                    <a
+                        class="order-button"
+                        target="_blank"
+                        href="https://wa.me/5541999999999?text=Olá!%20Quero%20pedir%20o%20Cheese%20Melt.">
+
+                        Pedir
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUTO 5 -->
+
+        <div class="product">
+
+            <img
+                src="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?auto=format&fit=crop&w=900&q=85"
+                alt="House Burger">
+
+            <div class="product-info">
+
+                <h3>House Burger</h3>
+
+                <p>
+                    Hambúrguer artesanal, cheddar,
+                    bacon, picles e molho secreto.
+                </p>
+
+                <div class="product-bottom">
+
+                    <span class="price">
+                        R$ 38,90
+                    </span>
+
+                    <a
+                        class="order-button"
+                        target="_blank"
+                        href="https://wa.me/5541999999999?text=Olá!%20Quero%20pedir%20o%20House%20Burger.">
+
+                        Pedir
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUTO 6 -->
+
+        <div class="product">
+
+            <img
+                src="https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=900&q=85"
+                alt="Combo Black">
+
+            <div class="product-info">
+
+                <h3>Combo Black</h3>
+
+                <p>
+                    Hambúrguer artesanal + batata frita
+                    + bebida.
+                </p>
+
+                <div class="product-bottom">
+
+                    <span class="price">
+                        R$ 44,90
+                    </span>
+
+                    <a
+                        class="order-button"
+                        target="_blank"
+                        href="https://wa.me/5541999999999?text=Olá!%20Quero%20pedir%20o%20Combo%20Black.">
+
+                        Pedir
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SOBRE -->
+
+<section id="sobre">
+
+    <div class="about">
+
+        <img
+            src="https://images.unsplash.com/photo-1550317138-10000687a72b?auto=format&fit=crop&w=1000&q=85"
+            alt="Hambúrguer artesanal">
+
+        <div class="about-text">
+
+            <div class="mini-title">
+                Sobre nós
+            </div>
+
+            <h2>
+                Mais que um hambúrguer.
+            </h2>
 
             <p>
-                Hambúrguer artesanal, ingredientes selecionados
-                e muito sabor em cada mordida.
+                No Black Burger, acreditamos que um bom hambúrguer
+                começa com ingredientes de qualidade.
             </p>
-
-            <div class="buttons">
-
-                <a
-                    href="https://wa.me/5541999999999"
-                    target="_blank"
-                    class="button button-primary">
-
-                    🍔 Fazer pedido
-
-                </a>
-
-                <a
-                    href="#cardapio"
-                    class="button button-secondary">
-
-                    Ver cardápio
-
-                </a>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- CARDÁPIO -->
-
-    <section id="cardapio">
-
-        <div class="section-title">
-
-            <div class="mini">
-                Nosso cardápio
-            </div>
-
-            <h2>Escolha seu favorito</h2>
 
             <p>
-                Preparados na hora para deixar seu pedido ainda melhor.
+                Nossos hambúrgueres são preparados na hora,
+                com ingredientes selecionados e muito cuidado.
+            </p>
+
+            <a
+                href="#informacoes"
+                class="button button-primary">
+
+                Conheça a loja
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- INFORMAÇÕES -->
+
+<section id="informacoes">
+
+    <div class="section-title">
+
+        <div class="mini-title">
+            Informações
+        </div>
+
+        <h2>
+            Tudo que você precisa saber
+        </h2>
+
+        <p>
+            Estamos esperando seu pedido.
+        </p>
+
+    </div>
+
+
+    <div class="info-grid">
+
+
+        <div class="info-card">
+
+            <div class="icon">
+                📍
+            </div>
+
+            <h3>Localização</h3>
+
+            <p>
+                Rua das Flores, 250<br>
+                Centro — Campo Largo/PR
             </p>
 
         </div>
 
 
-        <div class="burgers">
+        <div class="info-card">
+
+            <div class="icon">
+                🕐
+            </div>
+
+            <h3>Horário</h3>
+
+            <p>
+                Terça a Domingo<br>
+                18:00 às 23:30
+            </p>
+
+        </div>
 
 
-            <!-- BURGER 1 -->
+        <div class="info-card">
 
-            <div class="burger-card">
+            <div class="icon">
+                📞
+            </div>
 
-                <img
-                    src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=
+            <h3>Telefone</h3>
+
+            <p>
+                <a href="tel:+5541999999999">
+                    (41) 99999-9999
+                </a>
+            </p>
+
+        </div>
+
+
+        <div class="info-card">
+
+            <div class="icon">
+                📸
+            </div>
+
+            <h3>Instagram</h3>
+
+            <p>
+                <a
+                    href="https://instagram.com/"
+                    target="_blank">
+
+                    @blackburger
+
+                </a>
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- LOCALIZAÇÃO -->
+
+<section class="location">
+
+    <div class="section-title">
+
+        <div class="mini-title">
+            Onde estamos
+        </div>
+
+        <h2>
+            Venha nos visitar 📍
+        </h2>
+
+        <p>
+            Centro — Campo Largo/PR
+        </p>
+
+    </div>
+
+
+    <div class="map-box">
+
+        <h3>
+            Black Burger
+        </h3>
+
+        <p>
+            Rua das Flores, 250 — Centro
+        </p>
+
+        <a
+            href="https://www.google.com/maps/search/?api=1&query=Campo+Largo+PR"
+            target="_blank"
+            class="button button-primary">
+
+            📍 Como chegar
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- SUPORTE -->
+
+<section>
+
+    <div class="section-title">
+
+        <div class="mini-title">
+            Suporte
+        </div>
+
+        <h2>
+            Precisa de ajuda?
+        </h2>
+
+        <p>
+            Estamos aqui para ajudar.
+        </p>
+
+    </div>
+
+
+    <div class="support-grid">
+
+
+        <div class="support-card">
+
+            <div class="icon">
+                💬
+            </div>
+
+            <h3>
+                WhatsApp
+            </h3>
+
+            <p>
+                Tire suas dúvidas ou faça seu pedido diretamente pelo WhatsApp.
+            </p>
+
+            <a
+                href="https://wa.me/5541999999999?text=Olá!%20Preciso%20de%20ajuda."
+                target="_blank"
+                class="button button-primary">
+
+                Falar conosco
+
+            </a>
+
+        </div>
+
+
+        <div class="support-card">
+
+            <div class="icon">
+                📞
+            </div>
+
+            <h3>
+                Telefone
+            </h3>
+
+            <p>
+                Entre em contato diretamente com nossa equipe.
+            </p>
+
+            <a
+                href="tel:+5541999999999"
+                class="button button-secondary">
+
+                Ligar agora
+
+            </a>
+
+        </div>
+
+
+        <div class="support-card">
+
+            <div class="icon">
+                📍
+            </div>
+
+            <h3>
+                Localização
+            </h3>
+
+            <p>
+                Não sabe onde estamos? Veja nossa localização.
+            </p>
+
+            <a
+                href="https://www.google.com/maps/search/?api=1&query=Campo+Largo+PR"
+                target="_blank"
+                class="button button-secondary">
+
+                Ver localização
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FAQ -->
+
+<section>
+
+    <div class="section-title">
+
+        <div class="mini-title">
+            FAQ
+        </div>
+
+        <h2>
+            Perguntas frequentes
+        </h2>
+
+    </div>
+
+
+    <div class="faq">
+
+
+        <details>
+
+            <summary>
+                Vocês fazem delivery?
+            </summary>
+
+            <p>
+                Sim! Consulte as regiões atendidas e a taxa de entrega
+                pelo nosso WhatsApp.
+            </p>
+
+        </details>
+
+
+        <details>
+
+            <summary>
+                Quais formas de pagamento vocês aceitam?
+            </summary>
+
+            <p>
+                Aceitamos Pix, cartão e dinheiro.
+            </p>
+
+        </details>
+
+
+        <details>
+
+            <summary>
+                Posso fazer meu pedido pelo site?
+            </summary>
+
+            <p>
+                Sim. Você pode escolher seu lanche e clicar no botão
+                "Pedir" para enviar seu pedido pelo WhatsApp.
+            </p>
+
+        </details>
+
+
+        <details>
+
+            <summary>
+                Vocês fazem pedidos para retirada?
+            </summary>
+
+            <p>
+                Sim! Faça seu pedido pelo WhatsApp e escolha a opção
+                de retirada.
+            </p>
+
+        </details>
+
+    </div>
+
+</section>
+
+
+<!-- AVALIAÇÕES -->
+
+<section>
+
+    <div class="section-title">
+
+        <div class="mini-title">
+            Avaliações
+        </div>
+
+        <h2>
+            O que nossos clientes dizem
+        </h2>
+
+    </div>
+
+
+    <div class="reviews">
+
+
+        <div class="review">
+
+            <div class="stars">
+                ★★★★★
+            </div>
+
+            <p>
+                "Hambúrguer muito bom e chegou super rápido!"
+            </p>
+
+            <strong>
+                — Lucas
+            </strong>
+
+        </div>
+
+
+        <div class="review">
+
+            <div class="stars">
+                ★★★★★
+            </div>
+
+            <p>
+                "O bacon é absurdo de bom. Com certeza vou pedir novamente."
+            </p>
+
+            <strong>
+                — Mariana
+            </strong>
+
+        </div>
+
+
+        <div class="review">
+
+            <div class="stars">
+                ★★★★★
+            </div>
+
+            <p>
+                "Atendimento excelente e o lanche estava perfeito."
+            </p>
+
+            <strong>
+                — Gabriel
+            </strong>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CTA -->
+
+<section class="cta">
+
+    <h2>
+        Bateu aquela fome? 🍔
+    </h2>
+
+    <p>
+        Faça seu pedido agora mesmo.
+    </p>
+
+    <a
+        href="https://wa.me/5541999999999?text=Olá!%20Gostaria%20de%20fazer%20um%20pedido."
+        target="_blank"
+        class="button">
+
+        🍔 Pedir pelo WhatsApp
+
+    </a>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <strong>
+        BLACKBURGER 🍔
+    </strong>
+
+    <div class="social">
+
+        <a
+            href="https://instagram.com/"
+            target="_blank">
+
+            Instagram
+
+        </a>
+
+        ·
+
+        <a
+            href="https://wa.me/5541999999999"
+            target="_blank">
+
+            WhatsApp
+
+        </a>
+
+    </div>
+
+    <br>
+
+    © 2026 Black Burger — Site demonstrativo.
+
+</footer>
+
+
+<!-- WHATSAPP FLUTUANTE -->
+
+<a
+    class="whatsapp"
+    href="https://wa.me/5541999999999?text=Olá!%20Gostaria%20de%20fazer%20um%20pedido."
+    target="_blank"
+    aria-label="Falar pelo WhatsApp">
+
+    💬
+
+</a>
+
+
+<script>
+
+    /*
+        STATUS DA LOJA
+
+        Terça a Domingo
+        18:00 às 23:30
+    */
+
+    function atualizarStatus() {
+
+        const agora = new Date();
+
+        const dia = agora.getDay();
+        const hora = agora.getHours();
+        const minutos = agora.getMinutes();
+
+        const horarioAtual = hora * 60 + minutos;
+
+        const abertura = 18 * 60;
+        const fechamento = 23 * 60 + 30;
+
+        const aberto =
+            dia >= 2 &&
+            dia <= 6 &&
+            horarioAtual >= abertura &&
+            horarioAtual <= fechamento;
+
+        const elemento =
+            document.getElementById("statusTexto");
+
+        if (aberto) {
+
+            elemento.innerHTML =
+                "🟢 ABERTO AGORA — Faça seu pedido!";
+
+        } else {
+
+            elemento.innerHTML =
+                "🔴 FECHADO AGORA — Confira nosso horário.";
+
+        }
+
+    }
+
+    atualizarStatus();
+
+    setInterval(atualizarStatus, 60000);
+
+</script>
+
+
+</body>
+    </html>
