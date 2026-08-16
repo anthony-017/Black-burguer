@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Black Burger | Hamburgueria</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #111;
+            color: #fff;
+        }
+
+        /* HEADER */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 18px 8%;
+
+            background: rgba(10, 10, 10, 0.95);
+            border-bottom: 1px solid #292929;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: #f5a623;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: .2s;
+        }
+
+        nav a:hover {
+            color: #f5a623;
+        }
+
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+
+            display: flex;
+            align-items: center;
+
+            padding: 120px 8% 70px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(0,0,0,.90),
+                    rgba(0,0,0,.55),
+                    rgba(0,0,0,.30)
+                ),
+                url("https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1800&q=85");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .badge {
+            display: inline-block;
+
+            background: rgba(245,166,35,.15);
+            color: #f5a623;
+
+            border: 1px solid rgba(245,166,35,.35);
+
+            padding: 8px 14px;
+            border-radius: 30px;
+
+            font-size: 13px;
+            font-weight: bold;
+
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(45px, 7vw, 78px);
+            line-height: .95;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: #f5a623;
+        }
+
+        .hero p {
+            color: #ddd;
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 32px;
+            max-width: 560px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .button {
+            display: inline-block;
+
+            padding: 15px 24px;
+
+            border-radius: 8px;
+
+            text-decoration: none;
+
+            font-weight: bold;
+
+            transition: .2s;
+        }
+
+        .button-primary {
+            background: #f5a623;
+            color: #111;
+        }
+
+        .button-primary:hover {
+            transform: translateY(-3px);
+        }
+
+        .button-secondary {
+            border: 1px solid #555;
+            color: #fff;
+        }
+
+        .button-secondary:hover {
+            border-color: #f5a623;
+            color: #f5a623;
+        }
+
+
+        /* SECTIONS */
+        section {
+            padding: 90px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title .mini {
+            color: #f5a623;
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .section-title h2 {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+
+        .section-title p {
+            color: #999;
+        }
+
+
+        /* BURGERS */
+        #cardapio {
+            background: #151515;
+        }
+
+        .burgers {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .burger-card {
+            background: #1e1e1e;
+            border: 1px solid #292929;
+            border-radius: 16px;
+            overflow: hidden;
+
+            transition: .25s;
+        }
+
+        .burger-card:hover {
+            transform: translateY(-7px);
+            border-color: #f5a623;
+        }
+
+        .burger-card img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+        }
+
+        .burger-content {
+            padding: 22px;
+        }
+
+        .burger-content h3 {
+            font-size: 22px;
+            margin-bottom: 9px;
+        }
+
+        .burger-content p {
+            color: #999;
+            line-height: 1.6;
+            font-size: 14px;
+            min-height: 67px;
+        }
+
+        .burger-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 18px;
+        }
+
+        .price {
+            color: #f5a623;
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .order-small {
+            background: #f5a623;
+            color: #111;
+
+            padding: 10px 14px;
+
+            border-radius: 7px;
+
+            text-decoration: none;
+
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+
+        /* COMBO */
+        .combo {
+            background:
+                linear-gradient(rgba(0,0,0,.72), rgba(0,0,0,.72)),
+                url("https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1800&q=85");
+
+            background-size: cover;
+            background-position: center;
+
+            text-align: center;
+        }
+
+        .combo h2 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .combo p {
+            color: #ddd;
+            font-size: 17px;
+            margin-bottom: 25px;
+        }
+
+
+        /* INFO */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .info-card {
+            background: #1b1b1b;
+            border: 1px solid #292929;
+
+            padding: 30px;
+
+            border-radius: 15px;
+
+            text-align: center;
+        }
+
+        .icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .info-card h3 {
+            margin-bottom: 12px;
+        }
+
+        .info-card p {
+            color: #999;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+
+        /* CTA */
+        .cta {
+            text-align: center;
+            background: #f5a623;
+            color: #111;
+        }
+
+        .cta h2 {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .cta p {
+            margin-bottom: 25px;
+        }
+
+        .cta .button {
+            background: #111;
+            color: #fff;
+        }
+
+
+        /* FOOTER */
+        footer {
+            padding: 30px 8%;
+            background: #090909;
+            color: #777;
+            text-align: center;
+            font-size: 13px;
+        }
+
+
+        /* MOBILE */
+        @media (max-width: 850px) {
+
+            header {
+                padding: 16px 6%;
+            }
+
+            nav {
+                gap: 12px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            .hero {
+                padding: 130px 7% 70px;
+                background-position: 65% center;
+            }
+
+            .hero h1 {
+                font-size: 50px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            section {
+                padding: 70px 7%;
+            }
+
+            .burgers {
+                grid-template-columns: 1fr;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title h2 {
+                font-size: 32px;
+            }
+
+            .combo h2,
+            .cta h2 {
+                font-size: 32px;
+            }
+        }
+
+
+        @media (max-width: 500px) {
+
+            header {
+                position: absolute;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 45px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .button {
+                text-align: center;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="logo">
+            BLACK<span>BURGER</span> 🍔
+        </div>
+
+        <nav>
+            <a href="#inicio">Início</a>
+            <a href="#cardapio">Cardápio</a>
+            <a href="#informacoes">Informações</a>
+        </nav>
+
+    </header>
+
+
+    <!-- HERO -->
+
+    <section class="hero" id="inicio">
+
+        <div class="hero-content">
+
+            <div class="badge">
+                🍔 ARTESANAL • FRESCO • DELICIOSO
+            </div>
+
+            <h1>
+                O hambúrguer que você <span>merece.</span>
+            </h1>
+
+            <p>
+                Hambúrguer artesanal, ingredientes selecionados
+                e muito sabor em cada mordida.
+            </p>
+
+            <div class="buttons">
+
+                <a
+                    href="https://wa.me/5541999999999"
+                    target="_blank"
+                    class="button button-primary">
+
+                    🍔 Fazer pedido
+
+                </a>
+
+                <a
+                    href="#cardapio"
+                    class="button button-secondary">
+
+                    Ver cardápio
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CARDÁPIO -->
+
+    <section id="cardapio">
+
+        <div class="section-title">
+
+            <div class="mini">
+                Nosso cardápio
+            </div>
+
+            <h2>Escolha seu favorito</h2>
+
+            <p>
+                Preparados na hora para deixar seu pedido ainda melhor.
+            </p>
+
+        </div>
+
+
+        <div class="burgers">
+
+
+            <!-- BURGER 1 -->
+
+            <div class="burger-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=
